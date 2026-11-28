@@ -1,0 +1,2 @@
+Model,Size (MB),Parameters (M),Training Time (seconds),Prediction Time (seconds),Device,Seed,Epochs,Batch size,Max length,Learning rate
+albert-base-v2,46.76070022583008,11.688198,2677.423196554184,541.9961421489716,cuda,42,2,32,128,2e-05
