@@ -1,0 +1,7 @@
+Label,Baseline_F1,Baseline_Recall,DistilBERT_F1_thr0.5,DistilBERT_F1_tuned,DistilBERT_Recall_tuned
+toxic,0.706,0.573,0.803,0.83,0.808
+severe_toxic,0.334,0.236,0.472,0.545,0.693
+obscene,0.723,0.592,0.819,0.843,0.865
+threat,0.195,0.109,0.533,0.592,0.703
+insult,0.629,0.497,0.745,0.777,0.841
+identity_hate,0.184,0.106,0.526,0.609,0.654
