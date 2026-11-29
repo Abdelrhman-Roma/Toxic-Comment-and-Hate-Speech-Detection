@@ -1,0 +1,4 @@
+Metric,Baseline,DistilBERT
+macro F1,0.46,0.701
+micro F1,0.66,0.792
+macro recall,0.35,0.746

@@ -1,0 +1,5 @@
+Metric,Baseline,DistilBERT
+macro F1,0.466,0.602
+micro F1,0.618,0.668
+macro recall,0.379,0.787
+ROC-AUC macro,0.973,0.985

@@ -1,0 +1,4 @@
+run,lr,epochs,max_len,macro_F1,micro_F1,macro_recall,ROC_AUC,train_sec
+main,2e-5,3,128,0.701,0.792,0.746,0.991,1202
+lr3e5_2ep,3e-5,2,128,0.701,0.788,0.749,0.991,806
+len256_2ep,2e-5,2,256,0.705,0.794,0.748,0.992,1504
