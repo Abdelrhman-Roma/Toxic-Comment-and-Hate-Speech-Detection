@@ -28,6 +28,7 @@ torch
 transformers
 datasets
 tokenizers
+sentencepiece
 accelerate
 evaluate
 
