@@ -1,0 +1,21 @@
+{
+    "model": "FacebookAI/roberta-base",
+    "best_experiment": "EXP01_Baseline",
+    "task": "multi_label_classification",
+    "labels": [
+        "toxic",
+        "severe_toxic",
+        "obscene",
+        "threat",
+        "insult",
+        "identity_hate"
+    ],
+    "max_length": 128,
+    "threshold": 0.5,
+    "learning_rate": 2e-05,
+    "batch_size_per_gpu": 8,
+    "effective_batch_size": 16,
+    "epochs": 2,
+    "weight_decay": 0.01,
+    "preprocessing": "Apply the original team text-cleaning pipeline"
+}

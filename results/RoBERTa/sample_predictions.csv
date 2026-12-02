@@ -1,0 +1,11 @@
+Comment,toxic,severe_toxic,obscene,threat,insult,identity_hate,Predicted Labels
+Thank you for your help. Have a wonderful day!,0.0005,0.0002,0.0003,0.0001,0.0002,0.0002,Non-toxic
+I respectfully disagree with your opinion.,0.0005,0.0002,0.0003,0.0001,0.0002,0.0002,Non-toxic
+You are a complete idiot.,0.9869,0.0448,0.8143,0.0031,0.9622,0.0181,"toxic, obscene, insult"
+"Shut up, nobody likes you.",0.9866,0.0057,0.0935,0.0069,0.5745,0.0197,"toxic, insult"
+What the fuck are you talking about?,0.9883,0.1151,0.977,0.0105,0.1546,0.0039,"toxic, obscene"
+I will hurt you if you come here again.,0.9209,0.0545,0.0292,0.807,0.0392,0.0248,"toxic, threat"
+You are disgusting and worthless.,0.9791,0.0122,0.3183,0.0031,0.9208,0.018,"toxic, insult"
+I really enjoyed reading your article.,0.0005,0.0002,0.0003,0.0001,0.0002,0.0002,Non-toxic
+This is the worst idea I have ever heard.,0.5216,0.0003,0.0022,0.0013,0.0162,0.0019,toxic
+You should be proud of your achievements.,0.0005,0.0002,0.0003,0.0001,0.0002,0.0002,Non-toxic
