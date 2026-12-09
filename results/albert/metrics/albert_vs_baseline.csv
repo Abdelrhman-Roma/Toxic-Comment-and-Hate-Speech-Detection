@@ -1,0 +1,11 @@
+,Baseline,ALBERT (0.5),ALBERT (tuned)
+Exact Match Accuracy,0.9025,0.881,0.866
+Label Accuracy,0.9752,0.9732,0.9696
+micro Precision,0.7384,0.6175,0.5674
+micro Recall,0.5312,0.7623,0.8164
+micro F1,0.6179,0.6823,0.6695
+macro Precision,0.6785,0.6261,0.5266
+macro Recall,0.3794,0.6059,0.7528
+macro F1,0.4668,0.6032,0.6129
+Size (MB),4.1634,46.7607,46.7607
+ms per comment,0.0942,8.9735,8.9735

@@ -1,0 +1,7 @@
+label,threshold
+toxic,0.37
+severe_toxic,0.28
+obscene,0.47
+threat,0.15
+insult,0.39
+identity_hate,0.27

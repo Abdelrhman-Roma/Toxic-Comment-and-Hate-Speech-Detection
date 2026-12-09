@@ -1,0 +1,7 @@
+,Train %,Validation %
+toxic,9.61,9.47
+severe_toxic,1.01,0.97
+obscene,5.31,5.24
+threat,0.3,0.32
+insult,4.94,4.92
+identity_hate,0.86,0.94

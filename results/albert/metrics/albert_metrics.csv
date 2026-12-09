@@ -1,0 +1,7 @@
+,Label,Accuracy,Precision,Recall,F1-Score
+0,toxic,0.924,0.564,0.877,0.686
+1,severe_toxic,0.994,0.464,0.33,0.385
+2,obscene,0.964,0.666,0.746,0.704
+3,threat,0.997,0.631,0.479,0.544
+4,insult,0.968,0.705,0.691,0.698
+5,identity_hate,0.992,0.727,0.513,0.601

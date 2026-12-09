@@ -1,0 +1,12 @@
+,0
+Model,albert-base-v2
+Size (MB),46.7607
+Parameters (M),11.688198
+Training Time (seconds),2737.265828
+Prediction Time (seconds),574.105305
+Device,cuda
+Seed,42
+Epochs,2
+Batch size,32
+Max length,128
+Learning rate,0.00002
