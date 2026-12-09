@@ -1,7 +1,0 @@
-Label,False Positives,False Negatives
-toxic,3195,1114
-severe_toxic,4,364
-obscene,518,1432
-threat,118,89
-insult,609,1278
-identity_hate,94,399
