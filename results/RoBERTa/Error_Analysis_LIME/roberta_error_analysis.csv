@@ -1,0 +1,7 @@
+Category,True Positives,True Negatives,False Positives,False Negatives,Total Errors,False Positive Rate (%),False Negative Rate (%)
+toxic,2493,28417,473,530,1003,1.64,17.53
+severe_toxic,141,31469,135,168,303,0.43,54.37
+obscene,1441,29942,299,231,530,0.99,13.82
+threat,60,31764,48,41,89,0.15,40.59
+insult,1247,29921,422,323,745,1.39,20.57
+identity_hate,167,31507,105,134,239,0.33,44.52
