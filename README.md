@@ -20,7 +20,6 @@ NLP project for detecting toxic comments and hate speech using Machine Learning,
 - Notebook: [notebooks/03_DistilBERT.ipynb](notebooks/03_DistilBERT.ipynb)
 - Thresholds: [results/thresholds.json](results/thresholds.json)
 - Model:  [Saved model: [Download from Hugging Face](https://huggingface.co/janaamr/distilbert-toxic)
-- Results:results/distilbert_toxic
 
 | Test metric | Baseline | DistilBERT |
 |---|---|---|
