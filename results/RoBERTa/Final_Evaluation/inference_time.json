@@ -1,0 +1,16 @@
+{
+    "Model": "RoBERTa-base",
+    "GPU": "Tesla T4",
+    "GPUs Used": 1,
+    "Precision": "torch.float32",
+    "Test Samples": 1000,
+    "Batch Size": 32,
+    "Max Length": 128,
+    "Warmup Iterations": 10,
+    "Repetitions": 3,
+    "End-to-End ms/comment": 5.6630717556667305,
+    "End-to-End Std": 0.01670219566982191,
+    "Model-Only ms/comment": 5.41755184266655,
+    "Model-Only Std": 0.013985842043982979,
+    "Comments per Second": 176.582611548115
+}

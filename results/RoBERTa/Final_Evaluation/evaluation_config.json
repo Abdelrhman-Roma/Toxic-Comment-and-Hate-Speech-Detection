@@ -1,0 +1,33 @@
+{
+    "model": "RoBERTa-base",
+    "selected_experiment": "EXP01_Baseline",
+    "learning_rate": 2e-05,
+    "epochs": 2,
+    "training_batch_size_per_gpu": 8,
+    "effective_batch_size": 16,
+    "weight_decay": 0.01,
+    "max_length": 128,
+    "class_weights": false,
+    "loss_function": "BCEWithLogitsLoss",
+    "random_seed": 42,
+    "training_samples": 127651,
+    "validation_samples": 31913,
+    "test_samples": 63978,
+    "overlapping_train_test_ids": 0,
+    "threshold_search_min": 0.05,
+    "threshold_search_max": 0.98,
+    "threshold_search_step": 0.01,
+    "threshold_selection_metric": "Per-label F1",
+    "threshold_selection_dataset": "Validation",
+    "threshold_comparison": ">",
+    "optimized_thresholds": {
+        "toxic": 0.48,
+        "severe_toxic": 0.34,
+        "obscene": 0.43,
+        "threat": 0.28,
+        "insult": 0.56,
+        "identity_hate": 0.32
+    },
+    "retrained": false,
+    "comparison_limitation": "RoBERTa uses 2 epochs without class weights. BERT and DistilBERT use 3 epochs with pos_weight."
+}

@@ -1,0 +1,2 @@
+Model,GPU,GPUs Used,Precision,Test Samples,Batch Size,Max Length,Warmup Iterations,Repetitions,End-to-End ms/comment,End-to-End Std,Model-Only ms/comment,Model-Only Std,Comments per Second
+RoBERTa-base,Tesla T4,1,torch.float32,1000,32,128,10,3,5.6630717556667305,0.01670219566982191,5.41755184266655,0.013985842043982979,176.582611548115

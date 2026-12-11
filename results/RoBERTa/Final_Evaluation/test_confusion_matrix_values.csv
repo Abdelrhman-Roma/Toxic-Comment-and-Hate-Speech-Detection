@@ -1,0 +1,13 @@
+Strategy,Label,TN,FP,FN,TP
+Default,toxic,53477,4411,616,5474
+Default,severe_toxic,63268,343,182,185
+Default,obscene,58468,1819,706,2985
+Default,threat,63619,148,66,145
+Default,insult,59185,1366,769,2658
+Default,identity_hate,63024,242,272,440
+Optimized,toxic,53367,4521,593,5497
+Optimized,severe_toxic,62974,637,109,258
+Optimized,obscene,58274,2013,638,3053
+Optimized,threat,63527,240,46,165
+Optimized,insult,59369,1182,857,2570
+Optimized,identity_hate,62867,399,205,507
