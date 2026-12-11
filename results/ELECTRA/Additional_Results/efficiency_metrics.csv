@@ -1,0 +1,2 @@
+Model,Parameters,Model_Size_MiB,GPU,Samples,Batch_Size,Max_Length,Precision,Inference_Time_sec,Time_Per_Comment_ms,Throughput_comments_sec
+ELECTRA-small,13550342,51.713287353515625,Tesla T4,1000,32,128,torch.float32,1.290318888999991,1.290318888999991,775.0022173007242
