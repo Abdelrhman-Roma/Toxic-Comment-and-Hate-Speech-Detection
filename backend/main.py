@@ -1,52 +1,59 @@
-
-import logging
+﻿import logging
+from typing import Literal
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
-from backend.predictor import BertPredictor
+from backend.predictor import BertPredictor, AlbertPredictor
 
 
 logger = logging.getLogger(__name__)
 
-predictor = None
+predictors = {}
+
+MODEL_CLASSES = {
+    "BERT": BertPredictor,
+    "ALBERT": AlbertPredictor
+}
 
 
-# Load the model once when the API starts
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    global predictor
 
-    try:
-        predictor = BertPredictor()
-        logger.info("BERT model loaded successfully.")
+    for name, predictor_class in MODEL_CLASSES.items():
 
-    except Exception:
-        predictor = None
-        logger.exception("BERT model could not be loaded.")
+        try:
+            predictors[name] = predictor_class()
+            logger.info("%s model loaded successfully.", name)
+
+        except Exception:
+            logger.exception("%s model could not be loaded.", name)
 
     yield
 
-    predictor = None
+    predictors.clear()
 
 
-# Initialize FastAPI
 app = FastAPI(
     title="ToxiGuard AI API",
-    description="BERT-based Toxic Comment and Hate Speech Detection",
-    version="1.0.0",
+    description="BERT and ALBERT Toxic Comment and Hate Speech Detection",
+    version="2.0.0",
     lifespan=lifespan
 )
 
 
-# Define the expected input
 class PredictionRequest(BaseModel):
 
     comment: str = Field(
         min_length=1,
         max_length=10000,
         description="Comment to analyze"
+    )
+
+    model: Literal["BERT", "ALBERT"] = Field(
+        default="BERT",
+        description="Select the classification model"
     )
 
     @field_validator("comment")
@@ -59,37 +66,41 @@ class PredictionRequest(BaseModel):
         return value
 
 
-# Home endpoint
 @app.get("/")
 def home():
 
     return {
         "application": "ToxiGuard AI",
         "model": "BERT",
-        "version": "1.0.0",
+        "available_models": list(MODEL_CLASSES),
+        "version": "2.0.0",
         "documentation": "/docs"
     }
 
 
-# Health check endpoint
 @app.get("/health")
 def health():
 
     return {
         "status": "running",
         "model": "BERT",
-        "model_loaded": predictor is not None
+        "model_loaded": "BERT" in predictors,
+        "models": {
+            name: name in predictors
+            for name in MODEL_CLASSES
+        }
     }
 
 
-# Prediction endpoint
 @app.post("/predict")
 def predict(request: PredictionRequest):
+
+    predictor = predictors.get(request.model)
 
     if predictor is None:
         raise HTTPException(
             status_code=503,
-            detail="BERT model is currently unavailable."
+            detail=f"{request.model} model is currently unavailable."
         )
 
     try:

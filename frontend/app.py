@@ -1,9 +1,9 @@
-
+None
 import streamlit as st
 import requests
 import plotly.graph_objects as go
 from datetime import datetime
-
+from st_keyup import st_keyup
 
 API_URL = "http://127.0.0.1:8000"
 
@@ -81,6 +81,12 @@ if "history" not in st.session_state:
 
 if "error" not in st.session_state:
     st.session_state.error = None
+    
+if "last_live_comment" not in st.session_state:
+    st.session_state.last_live_comment = None
+
+if "live_input_version" not in st.session_state:
+    st.session_state.live_input_version = 0
 
 
 # Check backend availability
@@ -91,33 +97,35 @@ def check_api():
             timeout=3
         )
         response.raise_for_status()
-        return True, response.json().get(
-            "model_loaded", False
-        )
+        data = response.json()
+        return True, data.get("models", {
+            "BERT": data.get("model_loaded", False),
+            "ALBERT": False
+        })
 
     except (requests.RequestException, ValueError):
-        return False, False
+        return False, {}
 
 
-# Clear current analysis
 def clear_comment():
     st.session_state.comment = ""
     st.session_state.result = None
     st.session_state.error = None
-
+    st.session_state.last_live_comment = None
+    st.session_state.live_input_version += 1
 
 # Send comment to FastAPI
-def analyze_comment(comment):
+def analyze_comment(comment, model):
 
     response = requests.post(
         f"{API_URL}/predict",
-        json={"comment": comment},
+        json={"comment": comment, "model": model},
         timeout=60
     )
 
     if response.status_code == 503:
         raise RuntimeError(
-            "The trained BERT model is not available yet."
+            f"The trained {model} model is not available yet."
         )
 
     if response.status_code == 422:
@@ -130,7 +138,7 @@ def analyze_comment(comment):
     return response.json()
 
 
-api_online, model_loaded = check_api()
+api_online, model_status = check_api()
 
 
 # Sidebar
@@ -142,6 +150,21 @@ with st.sidebar:
 
     st.divider()
 
+    st.subheader("Select AI Model")
+
+    selected_model = st.selectbox(
+        "Classification model",
+        ["BERT", "ALBERT"],
+        key="selected_model",
+        on_change=clear_comment
+    )
+
+    model_loaded = model_status.get(
+        selected_model, False
+    )
+
+    st.divider()
+
     st.subheader("System status")
 
     if api_online:
@@ -150,9 +173,9 @@ with st.sidebar:
         st.error("API offline")
 
     if model_loaded:
-        st.success("BERT model loaded")
+        st.success(f"{selected_model} model loaded")
     else:
-        st.warning("BERT model unavailable")
+        st.warning(f"{selected_model} model unavailable")
 
     st.button(
         "Refresh connection",
@@ -163,7 +186,14 @@ with st.sidebar:
 
     st.subheader("Model information")
 
-    st.write("**Architecture:** BERT")
+    st.write(f"**Architecture:** {selected_model}")
+
+    if selected_model == "BERT":
+        st.caption("Primary model - Best reported Macro F1")
+        st.write("**Weight size:** 417.68 MiB")
+    else:
+        st.caption("Lightweight alternative")
+        st.write("**Weight size:** 44.59 MiB")
     st.write("**Task:** Multi-label classification")
     st.write("**Categories:** 6")
     st.write("**Maximum tokens:** 128")
@@ -189,7 +219,7 @@ st.markdown("""
     <h1>🛡️ ToxiGuard AI</h1>
     <p>
         Intelligent Toxic Comment & Hate Speech Detection
-        powered by BERT.
+        powered by BERT and ALBERT.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -198,7 +228,7 @@ st.markdown("""
 # Overview cards
 col1, col2, col3 = st.columns(3)
 
-col1.metric("AI Model", "BERT")
+col1.metric("AI Model", selected_model)
 col2.metric("Toxicity Categories", "6")
 col3.metric("Maximum Tokens", "128")
 
@@ -226,34 +256,74 @@ with analyzer_tab:
             "harmful language."
         )
 
-        comment = st.text_area(
-            "Your comment",
-            key="comment",
-            height=220,
-            max_chars=10000,
-            placeholder="Type or paste a comment here..."
+        mode = st.radio(
+            "Analysis Mode",
+            ["Manual Analysis", "Live Analysis"],
+            horizontal=True,
+            on_change=clear_comment
         )
+
+        live_mode = mode == "Live Analysis"
+
+        if live_mode:
+            st.success("Live Analysis enabled")
+
+            st.caption(
+                "Predictions update automatically as you type."
+            )
+
+            comment = st_keyup(
+                "Your comment",
+                key=f"live_comment_{st.session_state.live_input_version}",
+                debounce=500,
+                max_chars=10000,
+                placeholder="Start typing a comment..."
+            ) or ""
+
+        else:
+            comment = st.text_area(
+                "Your comment",
+                key="comment",
+                height=220,
+                max_chars=10000,
+                placeholder="Type or paste a comment here..."
+            )
 
         st.caption(f"{len(comment):,} / 10,000 characters")
 
         analyze_col, clear_col = st.columns([3, 1])
 
         with analyze_col:
+            if live_mode:
+                analyze = (
+                    bool(comment.strip())
+                    and comment != st.session_state.last_live_comment
+                )
 
-            analyze = st.button(
-                "Analyze Comment",
-                type="primary",
-                use_container_width=True
-            )
+                if not comment.strip():
+                    st.session_state.result = None
+                    st.session_state.error = None
+                    st.session_state.last_live_comment = None
+
+                if analyze:
+                    st.session_state.last_live_comment = comment
+
+                st.caption("Automatic prediction active")
+
+            else:
+                analyze = st.button(
+                    "Analyze Comment",
+                    type="primary",
+                    use_container_width=True
+                )
 
         with clear_col:
-
             st.button(
                 "Clear",
                 on_click=clear_comment,
                 use_container_width=True
             )
-
+            
         if analyze:
 
             st.session_state.result = None
@@ -271,30 +341,32 @@ with analyzer_tab:
 
                     with st.spinner("Analyzing comment..."):
 
-                        result = analyze_comment(comment)
+                        result = analyze_comment(comment, selected_model)
 
                         st.session_state.result = result
 
-                        st.session_state.history.insert(
-                            0,
-                            {
-                                "time": datetime.now().strftime(
-                                    "%H:%M:%S"
-                                ),
-                                "comment": comment,
-                                "result": (
-                                    "Flagged"
-                                    if result["is_toxic"]
-                                    else "Not flagged"
-                                ),
-                                "categories": ", ".join(
-                                    result["detected_labels"]
-                                ) or "None",
-                                "inference_ms": result[
-                                    "inference_time_ms"
-                                ]
-                            }
-                        )
+                        if not live_mode:
+                            st.session_state.history.insert(
+                                0,
+                                {
+                                    "time": datetime.now().strftime(
+                                        "%H:%M:%S"
+                                    ),
+                                    "comment": comment,
+                                    "model": result["model"],
+                                    "result": (
+                                        "Flagged"
+                                        if result["is_toxic"]
+                                        else "Not flagged"
+                                    ),
+                                    "categories": ", ".join(
+                                        result["detected_labels"]
+                                    ) or "None",
+                                    "inference_ms": result[
+                                        "inference_time_ms"
+                                    ]
+                                }
+                            )
 
                 except requests.ConnectionError:
 
@@ -324,7 +396,7 @@ with analyzer_tab:
             st.error(st.session_state.error)
 
         st.info(
-            "BERT evaluates up to 128 tokens. "
+            f"{selected_model} evaluates up to 128 tokens. "
             "Longer comments may be truncated."
         )
 
@@ -357,6 +429,10 @@ with analyzer_tab:
             )
 
         else:
+
+            st.caption(
+                f"Analyzed using {result['model']}"
+            )
 
             if result["is_toxic"]:
 
@@ -503,13 +579,37 @@ with history_tab:
 
 with about_tab:
 
-    st.subheader("About BERT")
+    st.subheader("About BERT and ALBERT")
 
     st.write(
         "BERT is a transformer-based language model "
         "fine-tuned to detect multiple categories "
         "of toxic comments and hate speech."
     )
+
+    st.subheader("ALBERT")
+
+    st.write(
+        "ALBERT is a lightweight transformer model "
+        "that reduces parameter count through parameter "
+        "sharing and factorized embeddings. "
+        "It is fine-tuned for the same six toxicity categories."
+    )
+
+    st.subheader("Model comparison")
+
+    st.table([
+        {
+            "Model": "BERT",
+            "Weight size": "417.68 MiB",
+            "Role": "Primary model"
+        },
+        {
+            "Model": "ALBERT",
+            "Weight size": "44.59 MiB",
+            "Role": "Lightweight alternative"
+        }
+    ])
 
     st.subheader("Supported categories")
 
@@ -548,6 +648,6 @@ st.markdown("""
 <div class="footer">
     ToxiGuard AI | Toxic Comment & Hate Speech Detection
     <br>
-    Powered by BERT, PyTorch, FastAPI and Streamlit
+    Powered by BERT, ALBERT, PyTorch, FastAPI and Streamlit
 </div>
 """, unsafe_allow_html=True)

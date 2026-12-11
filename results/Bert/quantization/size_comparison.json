@@ -1,0 +1,9 @@
+{
+  "method": "Dynamic INT8 Quantization",
+  "engine": "onednn",
+  "torch_version": "2.15.0+cpu",
+  "quantized_linear_layers": 74,
+  "original_size_mib": 417.68162536621094,
+  "quantized_size_mib": 173.09013175964355,
+  "size_reduction_percent": 58.55931378166726
+}

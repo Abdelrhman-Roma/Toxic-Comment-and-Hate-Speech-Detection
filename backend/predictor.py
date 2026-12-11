@@ -163,3 +163,63 @@ class BertPredictor:
             "predictions": results,
             "inference_time_ms": round(elapsed_ms, 2)
         }
+
+
+class AlbertPredictor(BertPredictor):
+
+    def __init__(self):
+
+        import csv
+
+        self.device = torch.device("cpu")
+
+        model_dir = ROOT_DIR / "models" / "albert"
+
+        thresholds_path = (
+            ROOT_DIR / "results" / "albert"
+            / "metrics" / "albert_thresholds.csv"
+        )
+
+        if not (model_dir / "model.safetensors").is_file():
+            raise FileNotFoundError(
+                "Trained ALBERT model weights are missing."
+            )
+
+        with open(thresholds_path, encoding="utf-8") as file:
+            self.thresholds = {
+                row["label"]: float(row["threshold"])
+                for row in csv.DictReader(file)
+            }
+
+        if set(self.thresholds) != set(LABELS):
+            raise ValueError("Unexpected ALBERT thresholds.")
+
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            str(model_dir),
+            local_files_only=True
+        )
+
+        self.model = AutoModelForSequenceClassification.from_pretrained(
+            str(model_dir),
+            local_files_only=True
+        )
+
+        model_labels = [
+            self.model.config.id2label[i]
+            for i in range(self.model.config.num_labels)
+        ]
+
+        expected = [f"LABEL_{i}" for i in range(6)]
+
+        if model_labels != expected and model_labels != LABELS:
+            raise ValueError("Unexpected ALBERT label configuration.")
+
+        self.model.to(self.device)
+        self.model.eval()
+
+    def predict(self, comment: str):
+
+        result = super().predict(comment)
+        result["model"] = "ALBERT"
+
+        return result

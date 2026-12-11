@@ -1,0 +1,16 @@
+{
+  "sample_size": 2000,
+  "random_seed": 42,
+  "batch_size": 16,
+  "cpu_threads": 4,
+  "max_length": 128,
+  "thresholds": {
+    "toxic": 0.7833304405212402,
+    "severe_toxic": 0.7950878739356995,
+    "obscene": 0.7935296297073364,
+    "threat": 0.8950498104095459,
+    "insult": 0.7621449828147888,
+    "identity_hate": 0.8502300977706909
+  },
+  "prediction_agreement": 0.914
+}

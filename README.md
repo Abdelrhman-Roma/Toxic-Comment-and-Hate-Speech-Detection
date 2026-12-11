@@ -301,3 +301,140 @@ The original preprocessing, label order, tokenization settings, sigmoid activati
 - Fresh-environment dependency installation and GUI offline error handling require additional verification.
 - Model predictions should support, not replace, human moderation decisions.
 
+
+## Real-Time Toxicity Detection (Bonus)
+
+ToxiGuard AI supports two analysis modes:
+
+- Manual Analysis: Submit a comment using the Analyze Comment button.
+- Live Analysis: Automatically classify text as the user types.
+
+### Live Analysis Features
+
+- Automatic predictions without pressing Enter.
+- 500 ms debounce to reduce unnecessary API requests.
+- Real-time toxicity scores for all six categories.
+- Integration with the existing FastAPI prediction endpoint.
+- Optimized BERT classification thresholds.
+- Automatic prediction reset when the input is cleared.
+- Analysis history reserved for manually submitted comments.
+
+### Functional Testing
+
+- Normal comment: 0/6 categories detected.
+- Toxic comment: 4/6 categories detected.
+- Clear button: Successfully reset input and predictions.
+- Manual mode: Original prediction functionality preserved.
+
+Live analysis uses the existing fine-tuned BERT model without retraining.
+
+## Multi-Model Deployment (Bonus)
+
+ToxiGuard AI supports two independently fine-tuned models:
+
+| Model | Weight Size (MiB) | Role |
+|---|---:|---|
+| BERT | 417.68 | Primary model |
+| ALBERT | 44.59 | Lightweight alternative |
+
+Both models are loaded once during FastAPI startup.
+Each uses its own tokenizer, weights and optimized thresholds.
+
+Both models support manual and real-time analysis.
+
+### API Model Selection
+
+POST /predict accepts a comment and an optional model field.
+
+Example JSON request:
+
+    {"comment": "You are a wonderful person.", "model": "ALBERT"}
+
+Supported models: BERT and ALBERT.
+BERT is the default model.
+
+GET /health reports the availability of both models.
+
+The GUI supports model selection, model-specific probabilities,
+thresholds, inference latency and model-aware analysis history.
+
+Switching models clears previous predictions.
+
+## Dynamic INT8 Quantization (Bonus)
+
+The fine-tuned BERT model was optimized using PyTorch
+dynamic INT8 quantization with the oneDNN backend.
+
+74 linear layers were quantized.
+The original FP32 model was preserved.
+No additional training was required.
+
+### Model Size and CPU Speed
+
+| Metric | FP32 | INT8 |
+|---|---:|---:|
+| Checkpoint size (MiB) | 417.68 | 173.09 |
+| CPU inference latency (ms) | 29.47 | 10.82 |
+
+- Size reduction: 58.56%
+- Latency reduction: 63.30%
+- Inference speedup: 2.72x
+
+Benchmark configuration:
+- CPU threads: 4
+- Warm-up iterations: 10
+- Measured iterations: 100
+- Batch size: 1
+- Tokenization and API overhead excluded
+
+### Classification Performance
+
+Both models were evaluated on the same randomly selected
+2,000 labeled test comments with random seed 42,
+batch size 16, maximum length 128 and identical thresholds.
+
+| Metric | FP32 | INT8 |
+|---|---:|---:|
+| Exact-match accuracy | 0.8780 | 0.9010 |
+| Macro F1 | 0.6800 | 0.6923 |
+| Micro F1 | 0.6985 | 0.7323 |
+| Macro precision | 0.5908 | 0.6895 |
+| Macro recall | 0.8434 | 0.7218 |
+| Evaluation time (seconds) | 188.57 | 67.35 |
+
+Exact prediction agreement across all six labels: 91.40%.
+
+### Interpretation and Limitations
+
+Quantization reduced checkpoint size and CPU latency.
+Accuracy, F1 and precision increased on the evaluated sample,
+while recall decreased.
+
+The evaluation used 2,000 comments, not the complete test set.
+The results do not establish an overall accuracy improvement.
+
+Checkpoint sizes compare different serialization formats.
+Performance may vary across hardware and software versions.
+
+Numerical agreement with the original notebook's saved
+FP32 predictions has not been independently verified.
+
+Quantization remains a separate optimization experiment.
+The deployed application uses original BERT and ALBERT.
+
+### Reproduction Scripts
+
+Run from the repository root:
+
+    python scripts/quantize_bert.py
+    python scripts/benchmark_quantization.py
+    python scripts/evaluate_quantization.py
+
+The evaluation script requires the original processed
+test dataset and test labels at the configured paths.
+
+Saved results: results/Bert/quantization/
+
+Model checkpoints are excluded from Git
+and must be obtained separately.
+
