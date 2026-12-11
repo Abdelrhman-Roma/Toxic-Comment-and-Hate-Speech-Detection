@@ -1,0 +1,77 @@
+Label,Error Type,Comment,Actual,Predicted,Probability,Threshold
+toxic,False Positive,I WILL BURN YOU TO HELL IF YOU REVOKE MY TALK PAGE ACCESS!!!!!!!!!!!!!,0,1,0.9523845,0.55
+toxic,False Positive,"==Redirects== 
+ トレイン・トレイン, トレイン トレイン, トレイントレイン, トレイン-トレイン, トレイン+トレイン, トレイン*トレイン, トレイン, トレイン, トレィン☆トレィン, Torein・Torein, Torein Torein, Torein-Torein, Torein+Torein, Torein*Torein, Torein, Torein, Torein☆Torein, Train・Train, Train☆Train, トレイン—トレイン, Torein—Torein, Train—Train, トレイン–トレイン, Torein–Torein, Train–Train 
+
+ should redirect here",0,1,0.6461717,0.55
+toxic,False Positive,"== hrthrtdghrsdtghtrsdhtrhdgthjrtgh == 
+
+ fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffhngviudfhgoiuerhgukfhkjgeruighervyfdohgobvijgfjgojfdhgjofhglkfhboerhgbdhoifdtyklerbhlkjhbdjgbojtgofgjrfjhlrkhilebotrjbh9jtrohibjrtlhujty;junmoytijoryjhigfjhgfjnifgjgfhkljtgilhjfdojgfdojgfkjngfdlkjgnklfgikfvihgifbfhbgkufbdsukfgglkdhvureuhgiurhgh4irtgyrehgui4t7iryggoifhgo54oerygtjeiygut8gopfe8gig89fjhg9r8tyr8hygb7hruegfigust8g0r0retugrijtrir6tihviurhgnviurwt,kcnguiergvknfgioerpjgklfupgrojgoirutkdhgl;rehgljkgyuorihfgiurwyhoug6y3oi4hg98w6u jtgnkjryt9jgoidug059jgiufd7teurjg98etujoijfgiosdug 0945ojtg0o8reuyjurfi ug945uj ygoip5uj5tg;eoiu495yp;w8y5urtg9ui8hui9g85w4mftmuv89tny0uvg8ytihguihfdkjvhu4krngkfdjs hgkjfghoeruygrhy goh tgoiugkiughgvhghghghhgghhghghghghghghghhhhhgtherkgheefjgsefdghh",0,1,0.77887034,0.55
+toxic,False Negative,"::::Well, it sucks to have a university to be nicknameless. And it's the first time in NCAA history that it has happened. /",1,0,0.190209,0.55
+toxic,False Negative,""" 
+
+ So, on the tenth anniversary of 9/11, """"New York Times"""" """"columnist"""" Paul Krugman delivered the odious piece of dribble ever on the attack  well, at least since the last time he wrote about it. The headline is, quote, """"The Years of Shame,"""" end quote. And no, it's not directed at radical Islam. Instead, he targets America and the, quote, """"fake heroes."""" Krugman claims that the atrocity has been hijacked. The sick word given that he's not actually talking about the real hijackers who killed some 3,000 Americans. No, he's referring to people like George Bush and Rudy Giuliani who he thinks capitalized on the horrible crimes. But the worst part, at the end of this column, the creep writes, """"I'm not going to allow comments on the post for obvious reasons."""" That obvious reason, he's a coward. I mean, why else would you ban responses? He's like a 10-year-old boy crank-calling all of us only to hang up even before he hears a response, hearing his shame for his own wickedness. Now, I watch the memorial services and I feel sorrow for the families whose grief never really ends. But since I'm lousy at emotional reflection I usually avoid it. But at least I can summarize what many feel today in nine words: go to hell, Paul Krugman, you bearded, bitter buffoon.""",1,0,0.05162543,0.55
+toxic,False Negative,"That's helpful. MOS be damned, Thecodingproject thinks it's '10x' worse. —",1,0,0.0012569705,0.55
+severe_toxic,False Positive,DJ Robinson is gay as hell! he sucks his dick so much!!!!!,0,1,0.38976014,0.25
+severe_toxic,False Positive,":Fuck off, you anti-semitic cunt.  |",0,1,0.46338508,0.25
+severe_toxic,False Positive,HE IS A GHAY ASS FUCKER@@!!,0,1,0.49264526,0.25
+severe_toxic,False Negative,"black people deserve to die,",1,0,0.09532323,0.25
+severe_toxic,False Negative,"== Rajtarangani == 
+
+ I will over Rajtarangani and whatever is written in it by a psycho faggot brahmin gay called kalhan the cock sucker, off course a cock sucker brahmin will have written everything with his own cock sucking brahmin agenda , who cares about what the cock sucker hindu brahmin insect kalhan wrote about kashmir.",1,0,0.24045826,0.25
+severe_toxic,False Negative,PETA is for people that have no life all they do is wine about chickens getting killed... they have never been on a farm.. they do not know whats its like ... PETA IS FULL OF GAY ASS HOLES THAT NEED TO GROW UP U GOD DAM PUSSYS,1,0,0.12511368,0.25
+obscene,False Positive,":Eek, but shes cute in an earthy kind of way. Cant sing for shit though. Thanks for giving me an unhappy memory.",0,1,0.77194226,0.45
+obscene,False Positive,what the hell are you doing,0,1,0.47167766,0.45
+obscene,False Positive,Well honestly I cant be fucking bothered tonight. So sleep wee all u editors ans admits . I'm off to bed. CU anaon,0,1,0.97224313,0.45
+obscene,False Negative,"::::Well, it sucks to have a university to be nicknameless. And it's the first time in NCAA history that it has happened. /",1,0,0.01138076,0.45
+obscene,False Negative,"== Argh == 
+
+ Some random idiot deleted the whole Japan article <.",1,0,0.24438663,0.45
+obscene,False Negative,"(we hate america and we are going to bomb the shit out of there cities, Queza;s will rain)",1,0,0.15208994,0.45
+threat,False Positive,"== Arabs are committing genocide in Iraq, but no protests in Europe. == 
+
+ May Europe also burn in hell.",0,1,0.69634026,0.2
+threat,False Positive,I WILL BURN YOU TO HELL IF YOU REVOKE MY TALK PAGE ACCESS!!!!!!!!!!!!!,0,1,0.849053,0.2
+threat,False Positive,"== wat the heck? == 
+
+ what the hell is wrong with you? 
+
+ Next time you vandalize my page i'm going over there to Fayetteville, Arkansas and beating the crap out of you!",0,1,0.35065478,0.2
+threat,False Negative,"black people deserve to die,",1,0,0.131694,0.2
+threat,False Negative,stupido reverto burn in fire hioo de putaa!!!,1,0,0.16633539,0.2
+threat,False Negative,"== Why all muslims should be burned alive == 
+
+ Because they deserve it.  
+
+ We hope to finish off some 800 million muslims by the year 2010.  
+ That's a lot of killing to do. But we will sure enjoy it.  
+ In the name of the United States of America in the name of freedom this must be accomplished.  
+
+ Post your comments on how best to achieve this.",1,0,0.018559176,0.2
+insult,False Positive,If ya not... still fu*k u,0,1,0.71760327,0.65
+insult,False Positive,"== Lyor Cohen == 
+
+ If you try and take out my sourced links again, tell your hebe, faggot benefactor who's paying you to make his vanity-bio squeaky clean I'll put in a section... 
+
+  
+ ==Controversy== 
+
+ *The TVT Lawsuit. 
+ *The FBI investigation into his participation in money laundering, with Irv Gotti, Ja Rule and Murder Inc. 
+
+ K...thx...bye. Factotum bitch.",0,1,0.8256272,0.65
+insult,False Positive,First off I was just joking around with you. Get your head out of your ass and realize this: I just don't like you. I don't like you becaus eyou're arrogant. And it's good you don't want to be me. You could never ever be me. No one can. Now go run along and waste your life with the geek squad kid.,0,1,0.7216939,0.65
+insult,False Negative,:::::::::Moi? Ego? I am mortified that you could say such a thing - poor old Mona I always thiught she was a miserable looking woman - probably hormonal.,1,0,0.08425239,0.65
+insult,False Negative,""" 
+
+ So, on the tenth anniversary of 9/11, """"New York Times"""" """"columnist"""" Paul Krugman delivered the odious piece of dribble ever on the attack  well, at least since the last time he wrote about it. The headline is, quote, """"The Years of Shame,"""" end quote. And no, it's not directed at radical Islam. Instead, he targets America and the, quote, """"fake heroes."""" Krugman claims that the atrocity has been hijacked. The sick word given that he's not actually talking about the real hijackers who killed some 3,000 Americans. No, he's referring to people like George Bush and Rudy Giuliani who he thinks capitalized on the horrible crimes. But the worst part, at the end of this column, the creep writes, """"I'm not going to allow comments on the post for obvious reasons."""" That obvious reason, he's a coward. I mean, why else would you ban responses? He's like a 10-year-old boy crank-calling all of us only to hang up even before he hears a response, hearing his shame for his own wickedness. Now, I watch the memorial services and I feel sorrow for the families whose grief never really ends. But since I'm lousy at emotional reflection I usually avoid it. But at least I can summarize what many feel today in nine words: go to hell, Paul Krugman, you bearded, bitter buffoon.""",1,0,0.0042247535,0.65
+insult,False Negative,X-BOX 360 SUKCS BIG BUMM AND LIKES IT UP THE ASS,1,0,0.1905297,0.65
+identity_hate,False Positive,"== Gay? == 
+ He's gay too. It should be noted that he has a male partner.",0,1,0.42041248,0.3
+identity_hate,False Positive,"Being drunk made Gibson say what he really believes. The little freak is a Nazi like his father, and I hope he dies of lung cancer. Soon.",0,1,0.5391441,0.3
+identity_hate,False Positive,you fucking braindead oroszka 50% of the syrian government is sunni including the first lady and the army.,0,1,0.3168399,0.3
+identity_hate,False Negative,HE IS A GHAY ASS FUCKER@@!!,1,0,0.038967613,0.3
+identity_hate,False Negative,"== Intolerance in India == 
+
+  india is a Generator of liars like you",1,0,0.0121351145,0.3
+identity_hate,False Negative,your beat as hell stop getting rid of my cool junk aight homie i know we can get along why must we fight ;0,1,0,0.0010635422,0.3
