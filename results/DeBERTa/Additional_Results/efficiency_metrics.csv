@@ -1,0 +1,2 @@
+Model,Parameters,Model_Size_MiB,GPU,Samples,Batch_Size,Max_Length,Precision,Inference_Time_sec,Time_Per_Comment_ms,Throughput_comments_sec
+DeBERTa-v3-small,141899526,541.3158950805664,Tesla T4,1000,32,128,FP32,4.42114664099995,4.42114664099995,226.18566657038673
